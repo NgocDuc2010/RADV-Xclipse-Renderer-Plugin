@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-31T06:12:41Z",
+  "upstreams": {
+    "radv-xclipse": {
+      "source": "github",
+      "repo": "JimVulkan/radv-xclipse",
+      "branch": "main",
+      "sha": "27c7d7cb80bbba45b195c83b0cf7065bb415f9f7",
+      "tag": "v2.0.0",
+      "date": "2026-12-30T23:53:05Z",
+      "status": "OK"
+    },
+    "renderer-plugin-v2": {
+      "source": "github",
+      "repo": "ZalithLauncher/RendererPlugin-v2",
+      "branch": "main",
+      "sha": "1591ff84c3ddda0c95ae1e72ef1f6608cb331b7d",
+      "tag": "1.0.1",
+      "date": "2026-07-21T00:43:38Z",
+      "status": "OK"
+    },
+    "fidelityfx-fsr": {
+      "source": "github",
+      "repo": "GPUOpen-Effects/FidelityFX-FSR",
+      "branch": "master",
+      "sha": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "tag": "v1.0.2",
+      "date": "2021-11-15T15:50:54Z",
+      "status": "OK"
+    },
+    "mesa-zink": {
+      "source": "gitlab.freedesktop.org",
+      "repo": "mesa/mesa",
+      "branch": "main",
+      "sha": "995ba814553dbc124d9f841f550d9ce210f865f5",
+      "tag": "mesa-26.3.3",
+      "date": "2026-12-30T22:37:57.000-05:00",
+      "status": "OK"
+    }
+  }
+}

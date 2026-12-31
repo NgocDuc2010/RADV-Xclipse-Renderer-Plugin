@@ -1,0 +1,208 @@
+name: Build Native RADV-Xclipse & Verify FSR1 Shaders
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      radv_ref:
+        description: "Git ref (branch, tag, or SHA) of JimVulkan/radv-xclipse"
+        required: true
+        default: "v2.0.0"
+        type: string
+      enable_pgo_thinlto:
+        description: "Build with PGO + ThinLTO (requires upstream pgo/radv.profdata)"
+        required: true
+        default: true
+        type: boolean
+      ndk_version:
+        description: "Android NDK version for API 34 arm64-v8a build"
+        required: true
+        default: "29.0.14206865"
+        type: string
+  push:
+    paths:
+      - "native/shaders/**"
+      - "scripts/compile_shaders.py"
+      - ".github/workflows/build-native.yml"
+  pull_request:
+    paths:
+      - "native/shaders/**"
+      - "scripts/compile_shaders.py"
+      - ".github/workflows/build-native.yml"
+
+jobs:
+  verify-fsr1-shaders:
+    name: Verify AMD FSR 1 SPIR-V Headers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install glslang-tools and spirv-tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y glslang-tools spirv-tools python3
+
+      - name: Fetch official AMD FidelityFX FSR 1 headers if missing
+        run: |
+          if [ ! -f native/shaders/ffx/ffx_a.h ] || [ ! -f native/shaders/ffx/ffx_fsr1.h ]; then
+            python3 scripts/compile_shaders.py --fetch-ffx-only
+          fi
+
+      - name: Verify FSR 1 SPIR-V compilation and validation
+        run: |
+          python3 scripts/compile_shaders.py --validate-only
+
+  build-radv-xclipse:
+    name: Build libvulkan_radeon.so (NDK r29 + Meson + PGO/ThinLTO)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout plugin repo
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ninja-build glslang-tools spirv-tools bison flex \
+            pkg-config cmake unzip patchelf binutils python3-venv python3-pip
+          python3 -m venv "$RUNNER_TEMP/meson-venv"
+          "$RUNNER_TEMP/meson-venv/bin/pip" install --upgrade pip "meson>=1.4.0" mako packaging pyyaml
+          echo "$RUNNER_TEMP/meson-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Android NDK ${{ inputs.ndk_version }}
+        id: cache-ndk
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/android-ndk
+          key: android-ndk-${{ runner.os }}-${{ inputs.ndk_version }}
+
+      - name: Provision Android NDK r29
+        shell: bash
+        env:
+          INPUT_NDK_VERSION: ${{ inputs.ndk_version }}
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          NDK_ROOT="${SDK_ROOT}/ndk/${INPUT_NDK_VERSION}"
+          if [ -d "$NDK_ROOT" ]; then
+            echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if [ ! -d "${{ runner.temp }}/android-ndk/toolchains" ]; then
+            mkdir -p "${{ runner.temp }}/android-ndk"
+            SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT" -name sdkmanager -type f | sort | head -n1 || true)"
+            if [ -n "$SDKMANAGER" ]; then
+              (yes || true) | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;${INPUT_NDK_VERSION}"
+            fi
+            if [ -d "$NDK_ROOT" ]; then
+              mv "$NDK_ROOT"/* "${{ runner.temp }}/android-ndk/"
+              rmdir "$NDK_ROOT" || true
+            else
+              echo "::error::Failed to install Android NDK ${INPUT_NDK_VERSION} via sdkmanager"
+              exit 1
+            fi
+          fi
+          echo "ANDROID_NDK_HOME=${{ runner.temp }}/android-ndk" >> "$GITHUB_ENV"
+
+      - name: Checkout JimVulkan/radv-xclipse
+        uses: actions/checkout@v4
+        with:
+          repository: JimVulkan/radv-xclipse
+          ref: ${{ inputs.radv_ref }}
+          path: upstream/radv-xclipse
+
+      - name: Build libvulkan_radeon.so (arm64-v8a / API 34)
+        shell: bash
+        env:
+          INPUT_ENABLE_PGO_THINLTO: ${{ inputs.enable_pgo_thinlto }}
+        run: |
+          set -euo pipefail
+          cd upstream/radv-xclipse
+          export LDFLAGS="${LDFLAGS:-} -Wl,-z,max-page-size=16384"
+          if [ -x "./build.sh" ] || [ -f "./build.sh" ]; then
+            chmod +x ./build.sh
+            if [ "${INPUT_ENABLE_PGO_THINLTO}" = "true" ] && [ -f "pgo/radv.profdata" ]; then
+              echo "Building with PGO + ThinLTO..."
+              ./build.sh "$ANDROID_NDK_HOME"
+            else
+              echo "Building with NO_PGO=1..."
+              NO_PGO=1 ./build.sh "$ANDROID_NDK_HOME"
+            fi
+          else
+            echo "Fallback Meson Android API 34 aarch64 cross-compile..."
+            TOOLCHAIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+            cat > android-aarch64.cross <<EOF
+          [binaries]
+          c = '$TOOLCHAIN/aarch64-linux-android34-clang'
+          cpp = '$TOOLCHAIN/aarch64-linux-android34-clang++'
+          ar = '$TOOLCHAIN/llvm-ar'
+          strip = '$TOOLCHAIN/llvm-strip'
+          pkg-config = 'false'
+          [properties]
+          needs_exe_wrapper = true
+          [host_machine]
+          system = 'android'
+          cpu_family = 'aarch64'
+          cpu = 'aarch64'
+          endian = 'little'
+          EOF
+            LTO_ARGS=()
+            if [ "${INPUT_ENABLE_PGO_THINLTO}" = "true" ]; then
+              LTO_ARGS=(-Db_lto=true -Db_lto_mode=thin)
+            fi
+            meson setup build-android \
+              --cross-file android-aarch64.cross \
+              -Dplatforms=android \
+              -Dplatform-sdk-version=34 \
+              -Dandroid-stub=true \
+              -Dvulkan-drivers=amd \
+              -Dgallium-drivers= \
+              -Dglx=disabled \
+              -Degl=disabled \
+              -Dgles1=disabled \
+              -Dgles2=disabled \
+              -Dandroid-libbacktrace=disabled \
+              -Dbuildtype=release \
+              "${LTO_ARGS[@]}" \
+              "-Dc_link_args=['-Wl,-z,max-page-size=16384']" \
+              "-Dcpp_link_args=['-Wl,-z,max-page-size=16384']"
+            ninja -C build-android
+          fi
+
+      - name: Strip, verify ELF64 AArch64, and stage artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/arm64-v8a
+          RAW_SO=""
+          PKG_ZIP="$( { find upstream/radv-xclipse/dist -type f -name '*.zip' 2>/dev/null || true; } | sort | head -n1 || true)"
+          if [ -n "$PKG_ZIP" ]; then
+            unzip -o "$PKG_ZIP" -d artifacts/tmp_extract
+            RAW_SO="$( { find artifacts/tmp_extract -type f \( -name 'libvulkan_radeon.so' -o -name 'vulkan.radeon.so' \) || true; } | sort | head -n1 || true)"
+          fi
+          if [ -z "$RAW_SO" ]; then
+            RAW_SO="$( { find upstream/radv-xclipse/dist -type f \( -name 'libvulkan_radeon.so' -o -name 'vulkan.radeon.so' \) 2>/dev/null || true; } | sort | head -n1 || true)"
+          fi
+          if [ -z "$RAW_SO" ]; then
+            RAW_SO="$( { find upstream/radv-xclipse/build-android/src/amd/vulkan -type f -name 'libvulkan_radeon.so' 2>/dev/null || true; } | sort | head -n1 || true)"
+          fi
+          test -n "$RAW_SO"
+          cp "$RAW_SO" artifacts/arm64-v8a/libvulkan_radeon.so
+          rm -rf artifacts/tmp_extract
+          LLVM_STRIP="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          LLVM_NM="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          "$LLVM_STRIP" --strip-unneeded artifacts/arm64-v8a/libvulkan_radeon.so
+          readelf -h artifacts/arm64-v8a/libvulkan_radeon.so | grep -E "Class:|Machine:|Type:"
+          "$LLVM_NM" -D --defined-only artifacts/arm64-v8a/libvulkan_radeon.so | grep "vk_icdGetInstanceProcAddr"
+          python3 scripts/elf_utils.py artifacts/arm64-v8a/libvulkan_radeon.so
+          sha256sum artifacts/arm64-v8a/libvulkan_radeon.so > artifacts/arm64-v8a/SHA256SUMS.txt
+
+      - name: Upload libvulkan_radeon.so artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: radv-xclipse-arm64-v8a
+          path: artifacts/arm64-v8a/
+          retention-days: 30

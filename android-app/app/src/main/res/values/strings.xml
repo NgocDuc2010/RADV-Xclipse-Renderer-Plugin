@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RADV-Xclipse Renderer</string>
+    <string name="app_subtitle">ZL / FCL Renderer Plugin</string>
+
+    <!-- Top Bar & Actions -->
+    <string name="action_refresh_probe">Refresh</string>
+    <string name="action_open_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_reset_defaults">Reset to Defaults</string>
+    <string name="action_clear">Clear</string>
+    <string name="msg_refreshing">Refreshing…</string>
+    <string name="msg_detecting_gpu">Detecting GPU…</string>
+    <string name="msg_defaults_restored">Restored default Minecraft configuration</string>
+
+    <!-- Section 1: GPU Info -->
+    <string name="gpu_non_xclipse_note">RADV-Xclipse is built for Samsung Xclipse GPUs (530–960). Non-Xclipse GPUs are not supported by RADV; use System Vulkan or another driver in your launcher.</string>
+    <string name="label_driver">Driver</string>
+    <string name="label_vulkan">Vulkan</string>
+    <string name="label_backend">Backend</string>
+    <string name="label_ray_tracing">Ray Tracing</string>
+    <string name="label_architecture">Architecture</string>
+    <string name="gpu_unknown">Unknown GPU</string>
+    <string name="gpu_fallback_arm64_soc">ARM64 SoC</string>
+    <string name="gpu_generic_device">this device</string>
+    <string name="cpu_cores_format">%1$s (%2$d-core ARM64)</string>
+    <string name="vulkan_dual_format">RADV %1$s • System %2$s</string>
+    <string name="vulkan_radv_format">RADV Vulkan %1$s</string>
+    <string name="vulkan_system_format">System Vulkan %1$s</string>
+    <string name="vulkan_unavailable">Unavailable</string>
+    <string name="driver_unavailable">Unavailable</string>
+    <string name="driver_system_vulkan">System Vulkan</string>
+    <string name="backend_detail_auto">Auto: Vulkan (26.2+) / Zink (OpenGL)</string>
+    <string name="backend_detail_vulkan">Native Vulkan (MC 26.2+)</string>
+    <string name="backend_detail_zink_ver">Kopper Zink (OpenGL %1$s)</string>
+    <string name="backend_detail_zink_auto">Kopper Zink (OpenGL Auto)</string>
+    <string name="rt_hidden_safe">Hidden (Safe RT)</string>
+    <string name="rt_available">Available</string>
+    <string name="rt_not_available">Not supported</string>
+
+    <!-- Section 2: Driver Components -->
+    <string name="section_driver_components">Driver Components</string>
+    <string name="status_loaded">Loaded</string>
+    <string name="status_available">Available</string>
+    <string name="status_probing">Checking…</string>
+    <string name="status_missing">Missing</string>
+    <string name="status_invalid">Invalid</string>
+    <string name="status_not_installed">Not Installed</string>
+    <string name="comp_radv_driver">RADV-Xclipse Vulkan Driver</string>
+    <string name="comp_fsr_shim">FSR 1.0 Compute Proxy</string>
+    <string name="comp_hw_stub">AHB Hardware Stub</string>
+    <string name="comp_gpu_probe">Native JNI Probe</string>
+    <string name="comp_launchers">Launcher &amp; Kopper Zink Host</string>
+    <plurals name="comp_launchers_detail_some">
+        <item quantity="one">%1$d launcher ready: %2$s</item>
+        <item quantity="other">%1$d launchers ready: %2$s</item>
+    </plurals>
+    <string name="comp_launchers_detail_none">Install Zalith Launcher (ZL / ZL2) or FCL</string>
+
+    <!-- Section 3: Configuration -->
+    <string name="section_configuration">Configuration</string>
+    <string name="action_apply_recommended">Optimize for %1$s</string>
+    <string name="gpu_tuning_summary_format">Recommended for %1$s: FSR %2$d%% • %3$s</string>
+    <string name="gpu_tuning_default">Default</string>
+    <string name="label_mc_profiles">Minecraft Quick Profiles</string>
+    <string name="profile_recommended">Balanced</string>
+    <string name="profile_max_fps">Max FPS</string>
+    <string name="profile_iris">Iris Shaders</string>
+    <string name="profile_safe">Safe Mode</string>
+    <string name="label_backend_mode">Rendering Backend</string>
+    <string name="backend_auto">Auto</string>
+    <string name="backend_vulkan">Vulkan 26.2+</string>
+    <string name="backend_zink">Zink OpenGL</string>
+    <string name="label_present_mode">Present Mode (VSync)</string>
+    <string name="present_mailbox">Mailbox</string>
+    <string name="present_fifo">FIFO</string>
+    <string name="present_immediate">Immediate</string>
+    <string name="present_relaxed">Relaxed</string>
+    <string name="label_gl_version">OpenGL Override (Zink)</string>
+    <string name="gl_auto">Auto</string>
+    <string name="label_shader_cache">Mesa Shader Disk Cache</string>
+    <string name="label_shader_cache_desc">Reduces Minecraft chunk &amp; Iris shader stutter after first compile</string>
+    <string name="label_advanced_tuning">Advanced RADV-Xclipse &amp; Zink Tuning</string>
+    <string name="label_advanced_tuning_desc">Low-level driver flags, binning, debug, and telemetry</string>
+    <string name="label_adv_group_stability">Xclipse Stability</string>
+    <string name="label_adv_group_rendering">Rendering &amp; Shaders</string>
+    <string name="label_adv_group_diagnostics">Diagnostics &amp; Flags</string>
+    <string name="label_safe_rt">Safe RT (Hide Ray Tracing)</string>
+    <string name="label_safe_rt_desc">Masks Vulkan RT extensions for stability against untested RT shader hangs (Xclipse 950 / 960; RT works in RADV v2.0.0)</string>
+    <string name="label_nopf">Disable Prefetch (NOPF)</string>
+    <string name="label_nopf_desc">Prevents shader/descriptor prefetch hangs (Xclipse 540, 550, 940, 950, 960)</string>
+    <string name="label_pace">Queue Pacing (PACE)</string>
+    <string name="label_pace_desc">Throttles uncapped GPU submits to keep system UI responsive (Xclipse 920)</string>
+    <string name="label_mesh_shaders">Mesh Shaders (VK_EXT_mesh_shader)</string>
+    <string name="label_mesh_shaders_desc">Disable if mods or shaders fail mesh pipeline compilation</string>
+    <string name="label_bc6h">BC6H → RGBA16F Decode</string>
+    <string name="label_bc6h_desc">Decodes unsigned BC6H HDR textures to RGBA16F for higher precision</string>
+    <string name="label_perf_telemetry">Bottleneck Telemetry (GPU / CPU)</string>
+    <string name="label_perf_telemetry_desc">Logs GPU / CPU bottleneck counters to logcat (RADV_XCLIPSE_PERF)</string>
+    <string name="label_pbb_mode">Primitive Batch Binning (PBB)</string>
+    <string name="label_pbb_mode_desc">Controls Xclipse primitive batch binning (Auto uses per-GPU driver defaults; Force On enables vendor PBB on Xclipse 960, tuned for 4K)</string>
+    <string name="pbb_auto">Auto</string>
+    <string name="pbb_upstream">Upstream</string>
+    <string name="pbb_force">Force On</string>
+    <string name="flag_short_mesh">Mesh</string>
+    <string name="flag_short_safe_rt">Safe RT</string>
+    <string name="label_driver_log">Driver Log Level</string>
+    <string name="log_off">Off</string>
+    <string name="log_basic">Basic</string>
+    <string name="log_verbose">Verbose</string>
+    <string name="label_perftest">RADV_PERFTEST Flags</string>
+    <string name="label_radv_debug">RADV_DEBUG Flags</string>
+    <string name="label_zink_debug">ZINK_DEBUG Flags</string>
+    <string name="warning_hang_flag">Debug flag \"hang\" waits after every GPU submit and severely reduces FPS.</string>
+
+    <!-- Section 4: FSR 1.0 -->
+    <string name="section_fsr_title">FidelityFX Super Resolution 1.0</string>
+    <string name="section_fsr_subtitle">Spatial upscaling (EASU) &amp; sharpening (RCAS)</string>
+    <string name="label_fsr_master">Enable FSR 1.0</string>
+    <string name="label_fsr_master_desc">Upscale lower-res frames on Zink/OpenGL for higher FPS; Native Vulkan 26.2+ defaults to RCAS sharpening</string>
+    <string name="label_fsr_resolution_preview">Estimated Render: %1$d × %2$d → %3$d × %4$d (%5$d%%)</string>
+    <string name="label_fsr_preview_native_rcas">Native Vulkan RCAS-Only: %1$d × %2$d (100%%)</string>
+    <string name="hint_fsr_native_vulkan_hal">Full EASU + RCAS scaling applies on Zink/OpenGL. On MC 26.2+ Native Vulkan (HAL_ANB), FSR defaults to native RCAS-Only unless RADV_FSR_HAL_FORCE_SCALE=1; use the launcher resolution scale for 3D downscaling or turn FSR off for lowest overhead.</string>
+    <string name="label_fsr_preset">Quality Preset</string>
+    <string name="preset_ultra_quality">Ultra Quality</string>
+    <string name="preset_quality">Quality</string>
+    <string name="preset_balanced">Balanced</string>
+    <string name="preset_performance">Performance</string>
+    <string name="preset_rcas_only">RCAS-Only</string>
+    <string name="label_fsr_custom_scale">Render Scale</string>
+    <string name="label_rcas_sharpness">RCAS Sharpness</string>
+    <string name="label_rcas_sharpest">0.00 • Sharpest</string>
+    <string name="label_rcas_softest">2.00 • Softest</string>
+    <string name="warning_rcas_halo">Values below 0.25 sharpen aggressively and may cause halos around Minecraft HUD text and hotbar icons.</string>
+    <string name="label_fp16_toggle">FP16 Wave32 Compute Path</string>
+    <string name="label_fp16_desc">2× ALU throughput on Xclipse RDNA (automatic FP32 fallback)</string>
+    <string name="label_fp16_desc_fallback">Device lacks full FP16 support (automatically uses FP32 compute path)</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="label_app_language">Language</string>
+    <string name="label_theme_mode">Theme Mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="label_dynamic_color">Use System Colors (Material You)</string>
+    <string name="label_dynamic_color_desc">When off, uses the default Warm Amber-Orange theme (Material 3 Expressive)</string>
+    <string name="label_dynamic_color_unsupported">Requires Android 12 or newer (using Warm Amber-Orange)</string>
+
+    <string name="settings_updates">Updates</string>
+    <string name="label_prerelease_updates">Use Pre-release Updates</string>
+    <string name="label_prerelease_desc">Include beta and pre-release builds</string>
+    <string name="action_check_updates">Check for Updates</string>
+    <string name="action_checking_updates">Checking…</string>
+    <string name="msg_update_up_to_date">You are on the latest version (%1$s)</string>
+    <string name="msg_update_repo_missing">GitHub repository URL is not configured yet</string>
+    <string name="msg_update_error">Update check failed: %1$s</string>
+
+    <string name="settings_sync_diag">Configuration &amp; Diagnostics</string>
+    <string name="label_cfg_saved_at">Last synced: %1$s</string>
+    <string name="label_cfg_not_saved">Not synced yet</string>
+    <string name="label_cfg_error">Write failed: %1$s</string>
+    <string name="warning_private_cfg_path">Saved to app-private storage because Android/media is unavailable; launchers may not be able to read it.</string>
+    <string name="action_sync_now">Sync Config</string>
+    <string name="action_copy_report">Copy Diagnostic Report</string>
+    <string name="clipboard_report_label">RADV-Xclipse Diagnostic Report</string>
+
+    <string name="settings_about">About</string>
+    <string name="label_app_version">App Version</string>
+    <string name="value_app_version_format">v%1$s • arm64-v8a</string>
+    <string name="label_github_source">GitHub Source Code</string>
+    <string name="value_github_unavailable">Not available yet</string>
+    <string name="label_license">License</string>
+    <string name="value_license_summary">Apache-2.0 (Plugin) • MIT (Mesa RADV/Zink, AMD FSR 1.0)</string>
+
+    <string name="settings_credits">Acknowledgements</string>
+    <string name="settings_credits_subtitle">Open-source projects and authors powering this plugin</string>
+    <string name="action_open_project_link">Open project link</string>
+    <string name="credit_radv_xclipse_desc">radv-xclipse — Mesa RADV Vulkan driver ported and tuned for Samsung Xclipse GPUs</string>
+    <string name="credit_mesa_desc">Mesa 3D — Core RADV Vulkan driver and OpenGL-over-Vulkan translation layer (Zink)</string>
+    <string name="credit_fsr_desc">FidelityFX-FSR — Spatial upscaling (EASU) and sharpening (RCAS) algorithms for FSR 1.0</string>
+    <string name="credit_zalith_desc">RendererPlugin-v2 — Plugin v2 DSL architecture and Zalith Launcher 2 integration</string>
+    <string name="credit_fcl_desc">FoldCraftLauncher — Android Minecraft Java launcher and FCL plugin specification</string>
+    <string name="credit_vera_desc">FCL-Mesa-Plugin — Android Mesa Zink packaging and Vulkan driver loading reference</string>
+    <string name="credit_ironized_desc">IronizedZink — Mesa Zink packaging and Minecraft Android performance reference</string>
+    <string name="credit_khronos_desc">Vulkan Headers &amp; glslang — Vulkan API specification and GLSL-to-SPIR-V shader compiler</string>
+    <string name="credit_jetpack_desc">Jetpack Compose &amp; Material 3 — Material 3 Expressive UI toolkit and adaptive tablet layout</string>
+
+    <!-- Update Popup Dialog -->
+    <string name="update_dialog_title">New Update Available</string>
+    <string name="update_badge_prerelease">Pre-release</string>
+    <string name="update_dialog_changelog">What\'s New</string>
+    <string name="update_changelog_empty">No release notes provided.</string>
+    <string name="action_view_on_github">View on GitHub</string>
+    <string name="action_later">Later</string>
+    <string name="action_update_now">Update Now</string>
+
+    <!-- Feedback -->
+    <string name="msg_recommended_applied">Applied recommended settings for %1$s</string>
+    <string name="msg_profile_applied">Applied profile: %1$s</string>
+    <string name="msg_report_copied">Diagnostic report copied to clipboard</string>
+    <string name="msg_config_synced">Configuration synced to radv_fsr.cfg</string>
+    <string name="msg_browser_unavailable">No browser app available to open link</string>
+    <string name="error_io_generic">I/O error</string>
+    <string name="error_export_open">Unable to open destination file for writing</string>
+    <string name="error_import_open">Unable to open selected file</string>
+    <string name="error_import_too_large">File exceeds 256 KB limit</string>
+    <string name="error_import_empty">Empty configuration file</string>
+    <string name="error_import_no_keys">No valid configuration keys found</string>
+    <string name="error_update_rate_limit">GitHub API rate limit reached (HTTP %1$d)</string>
+    <string name="error_update_response_too_large">Response exceeds %1$d MB limit</string>
+    <string name="error_file_picker_unavailable">No file picker app available</string>
+
+    <!-- VRS, Auto-Sync, Shader Cache Manager & Import/Export -->
+    <string name="label_vrs_mode">Variable-Rate Shading (VRS)</string>
+    <string name="label_vrs_mode_desc">Native Xclipse hardware per-draw VRS on depth-tested 3D geometry (keeps HUD text and cutouts at 1×1)</string>
+    <string name="vrs_off">Off</string>
+    <string name="vrs_2x1">2×1</string>
+    <string name="vrs_2x2">2×2</string>
+    <string name="warning_vrs_2x2">VRS 2×2 boosts GPU FPS significantly on depth-tested 3D draws; fine 3D block textures or distant detail may look slightly softer while HUD text stays sharp.</string>
+
+    <string name="label_auto_sync">Auto-sync radv_fsr.cfg</string>
+    <string name="label_auto_sync_desc">Automatically writes changes to disk, self-heals deleted files, and reloads external edits</string>
+    <string name="status_sync_syncing">Syncing radv_fsr.cfg…</string>
+    <string name="status_sync_pending">Unsynced changes pending</string>
+    <string name="status_sync_auto_at">Auto-synced at %1$s</string>
+    <string name="msg_config_reloaded_external">Detected external edit — reloaded radv_fsr.cfg</string>
+
+    <string name="label_shader_cache_mgr">Shader Cache</string>
+    <string name="label_shader_cache_storage">Storage Usage</string>
+    <string name="label_shader_cache_usage">%1$s / %2$s</string>
+    <plurals name="label_shader_cache_total_files">
+        <item quantity="one">%1$d cached file</item>
+        <item quantity="other">%1$d cached files</item>
+    </plurals>
+    <string name="label_shader_cache_dir">Active Driver Cache Directory</string>
+    <string name="label_shader_cache_dir_pending">Will be created on first game launch</string>
+    <string name="label_shader_cache_private_note">Stored in launcher private cache; size reflects last driver report.</string>
+    <string name="label_shader_cache_clear_scheduled">Clear scheduled — cache will be wiped on next game launch.</string>
+    <string name="action_clear_shader_cache">Clear Shader Cache</string>
+    <string name="action_clearing_shader_cache">Clearing…</string>
+    <string name="action_refresh_shader_cache">Refresh shader cache info</string>
+    <string name="msg_clipboard_failed">Could not copy to clipboard.</string>
+    <string name="dialog_clear_cache_title">Clear Shader Cache?</string>
+    <string name="dialog_clear_cache_body">Deletes all cached shader files. Minecraft may stutter briefly on the next launch while rebuilding shaders.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_clear">Clear Now</string>
+    <string name="msg_shader_cache_cleared">Cleared shader cache (freed %1$s)</string>
+    <string name="msg_shader_cache_clear_scheduled">Scheduled cache wipe for next game launch</string>
+
+    <string name="label_import_export">Import / Export Configuration</string>
+    <string name="label_import_export_desc">Export as JSON, or import from JSON or radv_fsr.cfg</string>
+    <string name="action_export_config">Export</string>
+    <string name="action_import_config">Import</string>
+    <string name="msg_config_exported">Configuration exported successfully</string>
+    <string name="msg_export_failed">Export failed: %1$s</string>
+    <string name="msg_config_imported">Configuration imported and synced</string>
+    <string name="msg_config_imported_pending">Configuration imported (sync pending)</string>
+    <string name="msg_import_failed">Import failed: %1$s</string>
+    <string name="hint_custom_flags">e.g. %1$s</string>
+    <string name="label_reset_defaults_title">Reset Configuration</string>
+    <string name="label_reset_defaults_desc">Restore all rendering, driver, FSR 1.0, and RCAS settings to recommended defaults</string>
+    <string name="dialog_reset_defaults_title">Reset to Default Settings?</string>
+    <string name="dialog_reset_defaults_body">All rendering, driver, FSR 1.0, and RCAS settings will be reset to recommended defaults.</string>
+    <string name="action_confirm_reset">Reset Now</string>
+    <string name="state_expanded">Expanded</string>
+    <string name="state_collapsed">Collapsed</string>
+</resources>

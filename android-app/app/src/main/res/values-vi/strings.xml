@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RADV-Xclipse Renderer</string>
+    <string name="app_subtitle">Plugin đồ họa ZL / FCL</string>
+
+    <!-- Top Bar & Actions -->
+    <string name="action_refresh_probe">Làm mới</string>
+    <string name="action_open_settings">Cài đặt</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_reset_defaults">Khôi phục mặc định</string>
+    <string name="action_clear">Xóa</string>
+    <string name="msg_refreshing">Đang làm mới…</string>
+    <string name="msg_detecting_gpu">Đang nhận diện GPU…</string>
+    <string name="msg_defaults_restored">Đã khôi phục cấu hình mặc định cho Minecraft</string>
+
+    <!-- Section 1: GPU Info -->
+    <string name="gpu_non_xclipse_note">RADV-Xclipse được thiết kế cho GPU Samsung Xclipse (530–960). Các GPU khác không được RADV hỗ trợ; hãy chọn Vulkan hệ thống hoặc trình điều khiển khác trong trình khởi chạy.</string>
+    <string name="label_driver">Trình điều khiển</string>
+    <string name="label_vulkan">Vulkan</string>
+    <string name="label_backend">Backend đồ họa</string>
+    <string name="label_ray_tracing">Ray Tracing</string>
+    <string name="label_architecture">Kiến trúc</string>
+    <string name="gpu_unknown">GPU chưa xác định</string>
+    <string name="gpu_fallback_arm64_soc">ARM64 SoC</string>
+    <string name="gpu_generic_device">thiết bị này</string>
+    <string name="cpu_cores_format">%1$s (%2$d nhân ARM64)</string>
+    <string name="vulkan_dual_format">RADV %1$s • Hệ thống %2$s</string>
+    <string name="vulkan_radv_format">RADV Vulkan %1$s</string>
+    <string name="vulkan_system_format">Vulkan hệ thống %1$s</string>
+    <string name="vulkan_unavailable">Không khả dụng</string>
+    <string name="driver_unavailable">Không khả dụng</string>
+    <string name="driver_system_vulkan">Vulkan hệ thống</string>
+    <string name="backend_detail_auto">Tự động: Vulkan (26.2+) / Zink (OpenGL)</string>
+    <string name="backend_detail_vulkan">Vulkan gốc (MC 26.2+)</string>
+    <string name="backend_detail_zink_ver">Kopper Zink (OpenGL %1$s)</string>
+    <string name="backend_detail_zink_auto">Kopper Zink (OpenGL tự động)</string>
+    <string name="rt_hidden_safe">Đã ẩn (Safe RT)</string>
+    <string name="rt_available">Khả dụng</string>
+    <string name="rt_not_available">Không hỗ trợ</string>
+
+    <!-- Section 2: Driver Components -->
+    <string name="section_driver_components">Thành phần trình điều khiển</string>
+    <string name="status_loaded">Đã nạp</string>
+    <string name="status_available">Sẵn sàng</string>
+    <string name="status_probing">Đang kiểm tra…</string>
+    <string name="status_missing">Thiếu</string>
+    <string name="status_invalid">Lỗi tệp</string>
+    <string name="status_not_installed">Chưa cài đặt</string>
+    <string name="comp_radv_driver">Trình điều khiển Vulkan RADV-Xclipse</string>
+    <string name="comp_fsr_shim">Lớp trung gian FSR 1.0 (Compute)</string>
+    <string name="comp_hw_stub">Stub phần cứng (AHB)</string>
+    <string name="comp_gpu_probe">Mô-đun kiểm tra phần cứng (JNI)</string>
+    <string name="comp_launchers">Trình khởi chạy &amp; Kopper Zink</string>
+    <plurals name="comp_launchers_detail_some">
+        <item quantity="other">Đã phát hiện %1$d trình khởi chạy: %2$s</item>
+    </plurals>
+    <string name="comp_launchers_detail_none">Cần cài đặt Zalith Launcher (ZL / ZL2) hoặc FCL</string>
+
+    <!-- Section 3: Configuration -->
+    <string name="section_configuration">Cấu hình</string>
+    <string name="action_apply_recommended">Tối ưu cho %1$s</string>
+    <string name="gpu_tuning_summary_format">Đề xuất cho %1$s: FSR %2$d%% • %3$s</string>
+    <string name="gpu_tuning_default">Mặc định</string>
+    <string name="label_mc_profiles">Cấu hình nhanh cho Minecraft</string>
+    <string name="profile_recommended">Cân bằng</string>
+    <string name="profile_max_fps">FPS tối đa</string>
+    <string name="profile_iris">Iris Shaders</string>
+    <string name="profile_safe">Chế độ an toàn</string>
+    <string name="label_backend_mode">Backend đồ họa</string>
+    <string name="backend_auto">Tự động</string>
+    <string name="backend_vulkan">Vulkan 26.2+</string>
+    <string name="backend_zink">Zink OpenGL</string>
+    <string name="label_present_mode">Chế độ đồng bộ khung hình (VSync)</string>
+    <string name="present_mailbox">Mailbox</string>
+    <string name="present_fifo">FIFO</string>
+    <string name="present_immediate">Immediate</string>
+    <string name="present_relaxed">Relaxed</string>
+    <string name="label_gl_version">Phiên bản OpenGL (Zink)</string>
+    <string name="gl_auto">Tự động</string>
+    <string name="label_shader_cache">Mesa Shader Cache trên đĩa</string>
+    <string name="label_shader_cache_desc">Giảm khựng hình khi tải chunk Minecraft và chạy Iris Shaders sau lần biên dịch đầu tiên</string>
+    <string name="label_advanced_tuning">Tinh chỉnh trình điều khiển nâng cao</string>
+    <string name="label_advanced_tuning_desc">Tùy chỉnh sâu các cờ RADV-Xclipse, Zink và công cụ chẩn đoán</string>
+    <string name="label_adv_group_stability">Ổn định GPU Xclipse</string>
+    <string name="label_adv_group_rendering">Dựng hình &amp; Shader</string>
+    <string name="label_adv_group_diagnostics">Chẩn đoán &amp; Cờ điều khiển</string>
+    <string name="label_safe_rt">Safe RT (Ẩn Ray Tracing)</string>
+    <string name="label_safe_rt_desc">Ẩn phần mở rộng Vulkan Ray Tracing để tránh treo ở shader RT chưa kiểm chứng (Xclipse 950 / 960; RT đã hoạt động trên RADV v2.0.0)</string>
+    <string name="label_nopf">Tắt nạp trước (NOPF)</string>
+    <string name="label_nopf_desc">Tránh treo GPU do nạp trước shader và descriptor (Xclipse 540, 550, 940, 950, 960)</string>
+    <string name="label_pace">Điều tiết hàng đợi (PACE)</string>
+    <string name="label_pace_desc">Điều tiết lượt gửi lệnh GPU khi không giới hạn FPS để giữ giao diện hệ thống mượt mà (Xclipse 920)</string>
+    <string name="label_mesh_shaders">Mesh Shaders (VK_EXT_mesh_shader)</string>
+    <string name="label_mesh_shaders_desc">Tắt nếu một số mod hoặc gói shader bị lỗi biên dịch mesh pipeline</string>
+    <string name="label_bc6h">Giải mã BC6H → RGBA16F</string>
+    <string name="label_bc6h_desc">Giải mã kết cấu HDR BC6H không dấu sang RGBA16F với độ chính xác cao hơn</string>
+    <string name="label_perf_telemetry">Theo dõi nghẽn cổ chai (GPU / CPU)</string>
+    <string name="label_perf_telemetry_desc">Ghi nhật ký thống kê nghẽn cổ chai GPU / CPU vào logcat (RADV_XCLIPSE_PERF)</string>
+    <string name="label_pbb_mode">Primitive Batch Binning (PBB)</string>
+    <string name="label_pbb_mode_desc">Điều chỉnh chế độ PBB trên Xclipse (\"Tự động\" dùng mặc định theo GPU; \"Buộc bật\" kích hoạt PBB nhà sản xuất trên Xclipse 960, tối ưu cho 4K)</string>
+    <string name="pbb_auto">Tự động</string>
+    <string name="pbb_upstream">Mesa gốc</string>
+    <string name="pbb_force">Buộc bật</string>
+    <string name="flag_short_mesh">Mesh</string>
+    <string name="flag_short_safe_rt">Safe RT</string>
+    <string name="label_driver_log">Mức ghi nhật ký trình điều khiển</string>
+    <string name="log_off">Tắt</string>
+    <string name="log_basic">Cơ bản</string>
+    <string name="log_verbose">Chi tiết</string>
+    <string name="label_perftest">Cờ RADV_PERFTEST</string>
+    <string name="label_radv_debug">Cờ RADV_DEBUG</string>
+    <string name="label_zink_debug">Cờ ZINK_DEBUG</string>
+    <string name="warning_hang_flag">Cờ gỡ lỗi \"hang\" buộc chờ GPU hoàn tất sau mỗi lần gửi lệnh, làm giảm FPS rất mạnh.</string>
+
+    <!-- Section 4: FSR 1.0 -->
+    <string name="section_fsr_title">FidelityFX Super Resolution 1.0</string>
+    <string name="section_fsr_subtitle">Nâng độ phân giải (EASU) và làm sắc nét (RCAS)</string>
+    <string name="label_fsr_master">Bật FSR 1.0</string>
+    <string name="label_fsr_master_desc">Nâng độ phân giải trên Zink/OpenGL để tăng FPS; Vulkan gốc 26.2+ mặc định chỉ làm nét RCAS</string>
+    <string name="label_fsr_resolution_preview">Độ phân giải ước tính: %1$d × %2$d → %3$d × %4$d (%5$d%%)</string>
+    <string name="label_fsr_preview_native_rcas">Vulkan gốc RCAS-Only: %1$d × %2$d (100%%)</string>
+    <string name="hint_fsr_native_vulkan_hal">EASU + RCAS đầy đủ áp dụng cho Zink/OpenGL. Trên MC 26.2+ Vulkan gốc (HAL_ANB), FSR mặc định chạy RCAS-Only ở độ phân giải gốc trừ khi đặt RADV_FSR_HAL_FORCE_SCALE=1; hãy chỉnh độ phân giải trong launcher để giảm 3D hoặc tắt FSR để nhẹ máy nhất.</string>
+    <string name="label_fsr_preset">Mức chất lượng</string>
+    <string name="preset_ultra_quality">Siêu chất lượng</string>
+    <string name="preset_quality">Chất lượng</string>
+    <string name="preset_balanced">Cân bằng</string>
+    <string name="preset_performance">Hiệu năng</string>
+    <string name="preset_rcas_only">Chỉ làm nét</string>
+    <string name="label_fsr_custom_scale">Tỷ lệ dựng hình</string>
+    <string name="label_rcas_sharpness">Độ sắc nét RCAS</string>
+    <string name="label_rcas_sharpest">0.00 • Sắc nhất</string>
+    <string name="label_rcas_softest">2.00 • Dịu nhất</string>
+    <string name="warning_rcas_halo">Giá trị dưới 0.25 sẽ làm sắc nét rất mạnh, có thể tạo viền sáng quanh chữ HUD và biểu tượng thanh hotbar Minecraft.</string>
+    <string name="label_fp16_toggle">Chế độ tính toán FP16 Wave32</string>
+    <string name="label_fp16_desc">Gấp đôi hiệu năng tính toán trên Xclipse RDNA (tự động dự phòng FP32 khi cần)</string>
+    <string name="label_fp16_desc_fallback">Thiết bị không hỗ trợ đầy đủ FP16 (tự động chuyển sang chế độ tính toán FP32)</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_appearance">Giao diện</string>
+    <string name="label_app_language">Ngôn ngữ</string>
+    <string name="label_theme_mode">Chủ đề giao diện</string>
+    <string name="theme_system">Hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="label_dynamic_color">Sử dụng màu hệ thống</string>
+    <string name="label_dynamic_color_desc">Khi tắt sẽ dùng bảng màu vàng cam mặc định (Material 3 Expressive)</string>
+    <string name="label_dynamic_color_unsupported">Cần Android 12 trở lên để dùng màu hệ thống (đang dùng bảng màu vàng cam)</string>
+
+    <string name="settings_updates">Cập nhật</string>
+    <string name="label_prerelease_updates">Nhận bản cập nhật thử nghiệm</string>
+    <string name="label_prerelease_desc">Bao gồm các bản thử nghiệm và phát hành sớm (Beta / Pre-release)</string>
+    <string name="action_check_updates">Kiểm tra cập nhật</string>
+    <string name="action_checking_updates">Đang kiểm tra…</string>
+    <string name="msg_update_up_to_date">Bạn đang dùng phiên bản mới nhất (%1$s)</string>
+    <string name="msg_update_repo_missing">Chưa cấu hình liên kết kho mã nguồn GitHub</string>
+    <string name="msg_update_error">Kiểm tra cập nhật thất bại: %1$s</string>
+
+    <string name="settings_sync_diag">Cấu hình &amp; Chẩn đoán</string>
+    <string name="label_cfg_saved_at">Đồng bộ gần nhất: %1$s</string>
+    <string name="label_cfg_not_saved">Chưa đồng bộ</string>
+    <string name="label_cfg_error">Lỗi ghi cấu hình: %1$s</string>
+    <string name="warning_private_cfg_path">Đang lưu vào bộ nhớ riêng của ứng dụng do không truy cập được Android/media; trình khởi chạy có thể không đọc được tệp cấu hình.</string>
+    <string name="action_sync_now">Đồng bộ cấu hình</string>
+    <string name="action_copy_report">Sao chép báo cáo chẩn đoán</string>
+    <string name="clipboard_report_label">Báo cáo chẩn đoán RADV-Xclipse</string>
+
+    <string name="settings_about">Giới thiệu</string>
+    <string name="label_app_version">Phiên bản ứng dụng</string>
+    <string name="value_app_version_format">v%1$s • arm64-v8a</string>
+    <string name="label_github_source">Mã nguồn GitHub</string>
+    <string name="value_github_unavailable">Chưa khả dụng</string>
+    <string name="label_license">Giấy phép</string>
+    <string name="value_license_summary">Apache-2.0 (Plugin) • MIT (Mesa RADV/Zink, AMD FSR 1.0)</string>
+
+    <string name="settings_credits">Lời cảm ơn</string>
+    <string name="settings_credits_subtitle">Các dự án mã nguồn mở và tác giả đóng góp cho plugin này</string>
+    <string name="action_open_project_link">Mở liên kết dự án</string>
+    <string name="credit_radv_xclipse_desc">radv-xclipse — Trình điều khiển Vulkan Mesa RADV tối ưu chuyên biệt cho GPU Samsung Xclipse</string>
+    <string name="credit_mesa_desc">Mesa 3D — Nền tảng trình điều khiển Vulkan RADV và lớp chuyển đổi OpenGL sang Vulkan (Zink)</string>
+    <string name="credit_fsr_desc">FidelityFX-FSR — Thuật toán nâng độ phân giải (EASU) và làm sắc nét (RCAS) cho FSR 1.0</string>
+    <string name="credit_zalith_desc">RendererPlugin-v2 — Kiến trúc Plugin v2 DSL và tích hợp Zalith Launcher 2</string>
+    <string name="credit_fcl_desc">FoldCraftLauncher — Trình khởi chạy Minecraft Java trên Android và chuẩn plugin FCL</string>
+    <string name="credit_vera_desc">FCL-Mesa-Plugin — Nguồn tham khảo đóng gói Mesa Zink và cơ chế nạp trình điều khiển Vulkan trên Android</string>
+    <string name="credit_ironized_desc">IronizedZink — Nguồn tham khảo đóng gói và tối ưu Mesa Zink cho Minecraft trên Android</string>
+    <string name="credit_khronos_desc">Vulkan Headers &amp; glslang — Đặc tả Vulkan API và trình biên dịch shader GLSL sang SPIR-V</string>
+    <string name="credit_jetpack_desc">Jetpack Compose &amp; Material 3 — Nền tảng giao diện Material 3 Expressive và bố cục thích ứng cho máy tính bảng</string>
+
+    <!-- Update Popup Dialog -->
+    <string name="update_dialog_title">Có bản cập nhật mới</string>
+    <string name="update_badge_prerelease">Bản thử nghiệm</string>
+    <string name="update_dialog_changelog">Có gì mới</string>
+    <string name="update_changelog_empty">Không có ghi chú phát hành.</string>
+    <string name="action_view_on_github">Xem trên GitHub</string>
+    <string name="action_later">Để sau</string>
+    <string name="action_update_now">Cập nhật ngay</string>
+
+    <!-- Feedback -->
+    <string name="msg_recommended_applied">Đã áp dụng cấu hình tối ưu cho %1$s</string>
+    <string name="msg_profile_applied">Đã áp dụng cấu hình: %1$s</string>
+    <string name="msg_report_copied">Đã sao chép báo cáo chẩn đoán vào bộ nhớ tạm</string>
+    <string name="msg_config_synced">Đã đồng bộ cấu hình vào radv_fsr.cfg</string>
+    <string name="msg_browser_unavailable">Không tìm thấy trình duyệt để mở liên kết</string>
+    <string name="error_io_generic">Lỗi đọc/ghi tệp</string>
+    <string name="error_export_open">Không thể mở tệp đích để ghi</string>
+    <string name="error_import_open">Không thể mở tệp đã chọn</string>
+    <string name="error_import_too_large">Tệp vượt quá giới hạn 256 KB</string>
+    <string name="error_import_empty">Tệp cấu hình trống</string>
+    <string name="error_import_no_keys">Không tìm thấy thông số cấu hình hợp lệ</string>
+    <string name="error_update_rate_limit">Đã đạt giới hạn lượt yêu cầu GitHub API (HTTP %1$d)</string>
+    <string name="error_update_response_too_large">Phản hồi vượt quá giới hạn %1$d MB</string>
+    <string name="error_file_picker_unavailable">Không tìm thấy ứng dụng chọn tệp</string>
+
+    <!-- VRS, Auto-Sync, Shader Cache Manager & Import/Export -->
+    <string name="label_vrs_mode">Variable-Rate Shading (VRS)</string>
+    <string name="label_vrs_mode_desc">VRS phần cứng gốc theo lệnh vẽ trên Xclipse cho hình học 3D có kiểm tra độ sâu (giữ nguyên chữ HUD và cạnh cutout ở 1×1)</string>
+    <string name="vrs_off">Tắt</string>
+    <string name="vrs_2x1">2×1</string>
+    <string name="vrs_2x2">2×2</string>
+    <string name="warning_vrs_2x2">VRS 2×2 tăng mạnh FPS GPU cho cảnh 3D có kiểm tra độ sâu; chi tiết khối 3D nhỏ hoặc cảnh xa có thể hơi mờ nhẹ, trong khi chữ HUD vẫn sắc nét.</string>
+
+    <string name="label_auto_sync">Tự động đồng bộ radv_fsr.cfg</string>
+    <string name="label_auto_sync_desc">Tự động lưu thay đổi vào tệp, khôi phục nếu tệp bị xóa và nạp lại khi có chỉnh sửa từ bên ngoài</string>
+    <string name="status_sync_syncing">Đang đồng bộ radv_fsr.cfg…</string>
+    <string name="status_sync_pending">Có thay đổi chưa đồng bộ</string>
+    <string name="status_sync_auto_at">Tự động đồng bộ lúc %1$s</string>
+    <string name="msg_config_reloaded_external">Phát hiện thay đổi từ bên ngoài — đã nạp lại radv_fsr.cfg</string>
+
+    <string name="label_shader_cache_mgr">Shader Cache</string>
+    <string name="label_shader_cache_storage">Dung lượng đã dùng</string>
+    <string name="label_shader_cache_usage">%1$s / %2$s</string>
+    <plurals name="label_shader_cache_total_files">
+        <item quantity="other">%1$d tệp Shader Cache</item>
+    </plurals>
+    <string name="label_shader_cache_dir">Thư mục Shader Cache đang hoạt động</string>
+    <string name="label_shader_cache_dir_pending">Sẽ được tạo ở lần mở game đầu tiên</string>
+    <string name="label_shader_cache_private_note">Lưu trong thư mục cache riêng của trình khởi chạy; dung lượng hiển thị theo báo cáo gần nhất của trình điều khiển.</string>
+    <string name="label_shader_cache_clear_scheduled">Đã lên lịch — Shader Cache sẽ được xóa sạch ở lần mở game tiếp theo.</string>
+    <string name="action_clear_shader_cache">Xóa Shader Cache</string>
+    <string name="action_clearing_shader_cache">Đang xóa…</string>
+    <string name="action_refresh_shader_cache">Làm mới thông tin Shader Cache</string>
+    <string name="msg_clipboard_failed">Không thể sao chép vào bộ nhớ tạm.</string>
+    <string name="dialog_clear_cache_title">Xóa Shader Cache?</string>
+    <string name="dialog_clear_cache_body">Thao tác này sẽ xóa toàn bộ tệp Shader Cache đã lưu. Minecraft có thể khựng nhẹ ở lần mở tiếp theo khi biên dịch lại shader.</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_confirm_clear">Xóa ngay</string>
+    <string name="msg_shader_cache_cleared">Đã xóa Shader Cache (giải phóng %1$s)</string>
+    <string name="msg_shader_cache_clear_scheduled">Đã lên lịch xóa Shader Cache ở lần mở game tiếp theo</string>
+
+    <string name="label_import_export">Nhập / Xuất cấu hình</string>
+    <string name="label_import_export_desc">Xuất cấu hình dưới dạng JSON hoặc nhập từ tệp JSON / radv_fsr.cfg</string>
+    <string name="action_export_config">Xuất</string>
+    <string name="action_import_config">Nhập</string>
+    <string name="msg_config_exported">Đã xuất cấu hình thành công</string>
+    <string name="msg_export_failed">Xuất thất bại: %1$s</string>
+    <string name="msg_config_imported">Đã nhập và đồng bộ cấu hình</string>
+    <string name="msg_config_imported_pending">Đã nhập cấu hình (chờ đồng bộ)</string>
+    <string name="msg_import_failed">Nhập thất bại: %1$s</string>
+    <string name="hint_custom_flags">VD: %1$s</string>
+    <string name="label_reset_defaults_title">Khôi phục cấu hình mặc định</string>
+    <string name="label_reset_defaults_desc">Khôi phục toàn bộ cấu hình dựng hình, trình điều khiển, FSR 1.0 và RCAS về mức mặc định đề xuất</string>
+    <string name="dialog_reset_defaults_title">Khôi phục cấu hình mặc định?</string>
+    <string name="dialog_reset_defaults_body">Toàn bộ cấu hình dựng hình, trình điều khiển, FSR 1.0 và RCAS sẽ được khôi phục về mức mặc định đề xuất.</string>
+    <string name="action_confirm_reset">Khôi phục ngay</string>
+    <string name="state_expanded">Đã mở rộng</string>
+    <string name="state_collapsed">Đã thu gọn</string>
+</resources>

@@ -1,0 +1,59 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#define A_GPU 1
+#define A_GLSL 1
+#define A_HALF 1
+#include "ffx/ffx_a.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uInputTexture;
+layout(set = 0, binding = 1, rgba8) uniform writeonly image2D uOutputImage;
+
+layout(push_constant) uniform FsrPushConstants {
+    uvec4 con0;
+    uvec4 con1;
+    uvec4 con2;
+    uvec4 con3;
+} pc;
+
+#define FSR_EASU_H 1
+
+AH4 FsrEasuRH(AF2 p) {
+    return AH4(textureGather(uInputTexture, p, 0));
+}
+
+AH4 FsrEasuGH(AF2 p) {
+    return AH4(textureGather(uInputTexture, p, 1));
+}
+
+AH4 FsrEasuBH(AF2 p) {
+    return AH4(textureGather(uInputTexture, p, 2));
+}
+
+#include "ffx/ffx_fsr1.h"
+
+// Wave32-friendly 64-thread workgroup covering a 16x16 output tile (4x 8x8 quadrants).
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void CurrFilter(AU2 pos, AU2 outSize) {
+    if (pos.x >= outSize.x || pos.y >= outSize.y) {
+        return;
+    }
+    AH3 color;
+    FsrEasuH(color, pos, pc.con0, pc.con1, pc.con2, pc.con3);
+    AH3 safeColor = mix(color, AH3(0.0), isnan(color));
+    AH3 rgb = clamp(safeColor, AH3(0.0), AH3(1.0));
+    imageStore(uOutputImage, ivec2(pos), vec4(AF3(rgb), 1.0));
+}
+
+void main() {
+    AU2 outSize = pc.con3.zw;
+    AU2 gxy = ARmp8x8(gl_LocalInvocationID.x) + AU2(gl_WorkGroupID.x << 4u, gl_WorkGroupID.y << 4u);
+    CurrFilter(gxy, outSize);
+    gxy.x += 8u;
+    CurrFilter(gxy, outSize);
+    gxy.y += 8u;
+    CurrFilter(gxy, outSize);
+    gxy.x -= 8u;
+    CurrFilter(gxy, outSize);
+}

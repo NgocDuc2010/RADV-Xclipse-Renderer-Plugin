@@ -1,0 +1,6 @@
+{
+  global:
+    Java_com_radvxclipse_renderer_nativeprobe_GpuProbeNative_nativeProbe;
+  local:
+    *;
+};

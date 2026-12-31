@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RADV-Xclipse Renderer</string>
+    <string name="app_subtitle">ZL / FCL 渲染器插件</string>
+
+    <!-- Top Bar & Actions -->
+    <string name="action_refresh_probe">刷新</string>
+    <string name="action_open_settings">设置</string>
+    <string name="action_back">返回</string>
+    <string name="action_reset_defaults">恢复默认</string>
+    <string name="action_clear">清除</string>
+    <string name="msg_refreshing">正在刷新…</string>
+    <string name="msg_detecting_gpu">正在检测 GPU…</string>
+    <string name="msg_defaults_restored">已恢复 Minecraft 默认配置</string>
+
+    <!-- Section 1: GPU Info -->
+    <string name="gpu_non_xclipse_note">RADV-Xclipse 专为三星 Xclipse GPU (530–960) 打造。RADV 不支持非 Xclipse GPU，请在启动器中使用系统 Vulkan 或其他驱动。</string>
+    <string name="label_driver">驱动程序</string>
+    <string name="label_vulkan">Vulkan</string>
+    <string name="label_backend">渲染后端</string>
+    <string name="label_ray_tracing">光线追踪</string>
+    <string name="label_architecture">架构</string>
+    <string name="gpu_unknown">未知 GPU</string>
+    <string name="gpu_fallback_arm64_soc">ARM64 SoC</string>
+    <string name="gpu_generic_device">当前设备</string>
+    <string name="cpu_cores_format">%1$s (%2$d 核 ARM64)</string>
+    <string name="vulkan_dual_format">RADV %1$s • 系统 %2$s</string>
+    <string name="vulkan_radv_format">RADV Vulkan %1$s</string>
+    <string name="vulkan_system_format">系统 Vulkan %1$s</string>
+    <string name="vulkan_unavailable">不可用</string>
+    <string name="driver_unavailable">不可用</string>
+    <string name="driver_system_vulkan">系统 Vulkan</string>
+    <string name="backend_detail_auto">自动：Vulkan (26.2+) / Zink (OpenGL)</string>
+    <string name="backend_detail_vulkan">原生 Vulkan (MC 26.2+)</string>
+    <string name="backend_detail_zink_ver">Kopper Zink (OpenGL %1$s)</string>
+    <string name="backend_detail_zink_auto">Kopper Zink (OpenGL 自动)</string>
+    <string name="rt_hidden_safe">已隐藏 (Safe RT)</string>
+    <string name="rt_available">可用</string>
+    <string name="rt_not_available">不支持</string>
+
+    <!-- Section 2: Driver Components -->
+    <string name="section_driver_components">驱动组件</string>
+    <string name="status_loaded">已加载</string>
+    <string name="status_available">可用</string>
+    <string name="status_probing">检测中…</string>
+    <string name="status_missing">缺失</string>
+    <string name="status_invalid">文件异常</string>
+    <string name="status_not_installed">未安装</string>
+    <string name="comp_radv_driver">RADV-Xclipse Vulkan 驱动</string>
+    <string name="comp_fsr_shim">FSR 1.0 计算代理层</string>
+    <string name="comp_hw_stub">硬件存根 (AHB)</string>
+    <string name="comp_gpu_probe">硬件检测模块 (JNI)</string>
+    <string name="comp_launchers">启动器与 Kopper Zink</string>
+    <plurals name="comp_launchers_detail_some">
+        <item quantity="other">已检测到 %1$d 个启动器：%2$s</item>
+    </plurals>
+    <string name="comp_launchers_detail_none">请安装 Zalith Launcher (ZL / ZL2) 或 FCL</string>
+
+    <!-- Section 3: Configuration -->
+    <string name="section_configuration">配置</string>
+    <string name="action_apply_recommended">为 %1$s 应用推荐配置</string>
+    <string name="gpu_tuning_summary_format">%1$s 推荐调优：FSR %2$d%% • %3$s</string>
+    <string name="gpu_tuning_default">默认</string>
+    <string name="label_mc_profiles">Minecraft 快捷预设</string>
+    <string name="profile_recommended">均衡推荐</string>
+    <string name="profile_max_fps">极限帧率</string>
+    <string name="profile_iris">Iris 光影</string>
+    <string name="profile_safe">安全模式</string>
+    <string name="label_backend_mode">渲染后端</string>
+    <string name="backend_auto">自动</string>
+    <string name="backend_vulkan">Vulkan 26.2+</string>
+    <string name="backend_zink">Zink OpenGL</string>
+    <string name="label_present_mode">帧同步模式 (VSync)</string>
+    <string name="present_mailbox">Mailbox</string>
+    <string name="present_fifo">FIFO</string>
+    <string name="present_immediate">Immediate</string>
+    <string name="present_relaxed">Relaxed</string>
+    <string name="label_gl_version">OpenGL 版本覆盖 (Zink)</string>
+    <string name="gl_auto">自动</string>
+    <string name="label_shader_cache">Mesa 着色器磁盘缓存</string>
+    <string name="label_shader_cache_desc">首次编译后可减少 Minecraft 区块加载与 Iris 光影卡顿</string>
+    <string name="label_advanced_tuning">RADV-Xclipse 与 Zink 高级调优</string>
+    <string name="label_advanced_tuning_desc">深入调整底层驱动标志、分块渲染、调试与遥测</string>
+    <string name="label_adv_group_stability">Xclipse 稳定性</string>
+    <string name="label_adv_group_rendering">渲染与着色器</string>
+    <string name="label_adv_group_diagnostics">诊断与调试标志</string>
+    <string name="label_safe_rt">Safe RT (隐藏光线追踪)</string>
+    <string name="label_safe_rt_desc">屏蔽 Vulkan 光线追踪扩展以避免未测试光追着色器卡死 (Xclipse 950 / 960；RADV v2.0.0 已支持光追)</string>
+    <string name="label_nopf">禁用预取 (NOPF)</string>
+    <string name="label_nopf_desc">防止着色器与描述符预取导致的 GPU 挂起 (Xclipse 540, 550, 940, 950, 960)</string>
+    <string name="label_pace">队列节流 (PACE)</string>
+    <string name="label_pace_desc">在不限帧时节流 GPU 命令提交，保持系统界面流畅 (Xclipse 920)</string>
+    <string name="label_mesh_shaders">网格着色器 (VK_EXT_mesh_shader)</string>
+    <string name="label_mesh_shaders_desc">若部分模组或光影编译网格管线失败，可关闭此项</string>
+    <string name="label_bc6h">BC6H → RGBA16F 解码</string>
+    <string name="label_bc6h_desc">将无符号 BC6H HDR 纹理按 RGBA16F 解码以提升精度</string>
+    <string name="label_perf_telemetry">性能瓶颈遥测 (GPU / CPU)</string>
+    <string name="label_perf_telemetry_desc">向 logcat 输出 GPU / CPU 瓶颈计数日志 (RADV_XCLIPSE_PERF)</string>
+    <string name="label_pbb_mode">图元分批分块 (PBB)</string>
+    <string name="label_pbb_mode_desc">控制 Xclipse 图元分批分块 (“自动”采用各型号驱动默认值；“强制开启”可在 Xclipse 960 上启用针对 4K 调优的厂商 PBB)</string>
+    <string name="pbb_auto">自动</string>
+    <string name="pbb_upstream">Mesa 原生</string>
+    <string name="pbb_force">强制开启</string>
+    <string name="flag_short_mesh">Mesh</string>
+    <string name="flag_short_safe_rt">Safe RT</string>
+    <string name="label_driver_log">驱动日志级别</string>
+    <string name="log_off">关闭</string>
+    <string name="log_basic">基础</string>
+    <string name="log_verbose">详细</string>
+    <string name="label_perftest">RADV_PERFTEST 标志</string>
+    <string name="label_radv_debug">RADV_DEBUG 标志</string>
+    <string name="label_zink_debug">ZINK_DEBUG 标志</string>
+    <string name="warning_hang_flag">调试标志“hang”会在每次 GPU 提交后强制等待，将导致帧率大幅下降。</string>
+
+    <!-- Section 4: FSR 1.0 -->
+    <string name="section_fsr_title">FidelityFX Super Resolution 1.0</string>
+    <string name="section_fsr_subtitle">空间超分辨率缩放 (EASU) 与对比度锐化 (RCAS)</string>
+    <string name="label_fsr_master">启用 FSR 1.0</string>
+    <string name="label_fsr_master_desc">在 Zink/OpenGL 下以较低分辨率渲染并放大以提升帧率；原生 Vulkan 26.2+ 默认仅启用 RCAS 锐化</string>
+    <string name="label_fsr_resolution_preview">预估渲染分辨率：%1$d × %2$d → %3$d × %4$d (%5$d%%)</string>
+    <string name="label_fsr_preview_native_rcas">原生 Vulkan 仅 RCAS：%1$d × %2$d (100%%)</string>
+    <string name="hint_fsr_native_vulkan_hal">完整的 EASU + RCAS 缩放适用于 Zink/OpenGL。在 MC 26.2+ 原生 Vulkan (HAL_ANB) 下，FSR 默认仅以原生分辨率运行 RCAS，除非设置 RADV_FSR_HAL_FORCE_SCALE=1；如需降低 3D 分辨率请调整启动器缩放，或关闭 FSR 以获得最低开销。</string>
+    <string name="label_fsr_preset">画质预设</string>
+    <string name="preset_ultra_quality">超高质量</string>
+    <string name="preset_quality">质量</string>
+    <string name="preset_balanced">平衡</string>
+    <string name="preset_performance">性能</string>
+    <string name="preset_rcas_only">仅锐化</string>
+    <string name="label_fsr_custom_scale">渲染缩放比例</string>
+    <string name="label_rcas_sharpness">RCAS 锐化值</string>
+    <string name="label_rcas_sharpest">0.00 • 最锐利</string>
+    <string name="label_rcas_softest">2.00 • 最柔和</string>
+    <string name="warning_rcas_halo">数值低于 0.25 时锐化过强，可能导致 Minecraft HUD 文字和快捷栏图标边缘出现光晕。</string>
+    <string name="label_fp16_toggle">FP16 Wave32 计算路径</string>
+    <string name="label_fp16_desc">在 Xclipse RDNA GPU 上提供双倍算力吞吐 (自动回退 FP32)</string>
+    <string name="label_fp16_desc_fallback">当前设备不支持完整 FP16 (自动使用 FP32 计算路径)</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="label_app_language">语言</string>
+    <string name="label_theme_mode">主题模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="label_dynamic_color">使用系统动态取色</string>
+    <string name="label_dynamic_color_desc">关闭后将使用默认的暖橙黄色主题 (Material 3 Expressive)</string>
+    <string name="label_dynamic_color_unsupported">需要 Android 12 及以上版本 (当前使用暖橙黄色主题)</string>
+
+    <string name="settings_updates">更新</string>
+    <string name="label_prerelease_updates">接收测试版更新</string>
+    <string name="label_prerelease_desc">检查更新时包含测试版与预发布版 (Beta / Pre-release)</string>
+    <string name="action_check_updates">检查更新</string>
+    <string name="action_checking_updates">正在检查…</string>
+    <string name="msg_update_up_to_date">当前已是最新版本 (%1$s)</string>
+    <string name="msg_update_repo_missing">尚未配置 GitHub 仓库地址</string>
+    <string name="msg_update_error">检查更新失败：%1$s</string>
+
+    <string name="settings_sync_diag">配置同步与诊断</string>
+    <string name="label_cfg_saved_at">最近同步时间：%1$s</string>
+    <string name="label_cfg_not_saved">尚未同步</string>
+    <string name="label_cfg_error">写入配置失败：%1$s</string>
+    <string name="warning_private_cfg_path">无法访问 Android/media，当前已写入应用私有目录；启动器可能无法读取此配置。</string>
+    <string name="action_sync_now">同步配置</string>
+    <string name="action_copy_report">复制诊断报告</string>
+    <string name="clipboard_report_label">RADV-Xclipse 诊断报告</string>
+
+    <string name="settings_about">关于</string>
+    <string name="label_app_version">应用版本</string>
+    <string name="value_app_version_format">v%1$s • arm64-v8a</string>
+    <string name="label_github_source">GitHub 源码</string>
+    <string name="value_github_unavailable">暂未开放</string>
+    <string name="label_license">开源协议</string>
+    <string name="value_license_summary">Apache-2.0 (插件) • MIT (Mesa RADV/Zink, AMD FSR 1.0)</string>
+
+    <string name="settings_credits">致谢</string>
+    <string name="settings_credits_subtitle">支持本插件的开源项目与贡献者</string>
+    <string name="action_open_project_link">打开项目链接</string>
+    <string name="credit_radv_xclipse_desc">radv-xclipse — 面向三星 Xclipse GPU 移植并调优的 Mesa RADV Vulkan 驱动</string>
+    <string name="credit_mesa_desc">Mesa 3D — 核心 RADV Vulkan 驱动与 OpenGL 转 Vulkan 转换层 (Zink)</string>
+    <string name="credit_fsr_desc">FidelityFX-FSR — FSR 1.0 的空间超分辨率 (EASU) 与对比度锐化 (RCAS) 算法</string>
+    <string name="credit_zalith_desc">RendererPlugin-v2 — 插件 v2 DSL 架构与 Zalith Launcher 2 集成支持</string>
+    <string name="credit_fcl_desc">FoldCraftLauncher — Android 平台 Minecraft Java 启动器与 FCL 插件规范</string>
+    <string name="credit_vera_desc">FCL-Mesa-Plugin — Android 平台 Mesa Zink 打包与 Vulkan 驱动加载参考</string>
+    <string name="credit_ironized_desc">IronizedZink — Mesa Zink 打包与 Minecraft Android 性能优化参考</string>
+    <string name="credit_khronos_desc">Vulkan Headers &amp; glslang — Vulkan API 规范与 GLSL 到 SPIR-V 着色器编译器</string>
+    <string name="credit_jetpack_desc">Jetpack Compose &amp; Material 3 — Material 3 Expressive 界面框架与平板自适应布局</string>
+
+    <!-- Update Popup Dialog -->
+    <string name="update_dialog_title">发现新版本</string>
+    <string name="update_badge_prerelease">测试版</string>
+    <string name="update_dialog_changelog">更新内容</string>
+    <string name="update_changelog_empty">暂无更新说明。</string>
+    <string name="action_view_on_github">在 GitHub 查看</string>
+    <string name="action_later">稍后再说</string>
+    <string name="action_update_now">立即更新</string>
+
+    <!-- Feedback -->
+    <string name="msg_recommended_applied">已为 %1$s 应用推荐配置</string>
+    <string name="msg_profile_applied">已应用预设：%1$s</string>
+    <string name="msg_report_copied">诊断报告已复制到剪贴板</string>
+    <string name="msg_config_synced">配置已同步至 radv_fsr.cfg</string>
+    <string name="msg_browser_unavailable">未找到可用于打开链接的浏览器应用</string>
+    <string name="error_io_generic">读写错误</string>
+    <string name="error_export_open">无法打开目标文件进行写入</string>
+    <string name="error_import_open">无法打开所选文件</string>
+    <string name="error_import_too_large">文件超过 256 KB 限制</string>
+    <string name="error_import_empty">配置文件为空</string>
+    <string name="error_import_no_keys">未找到有效的配置项</string>
+    <string name="error_update_rate_limit">已达到 GitHub API 速率限制 (HTTP %1$d)</string>
+    <string name="error_update_response_too_large">响应大小超过 %1$d MB 限制</string>
+    <string name="error_file_picker_unavailable">未找到可用的文件选择器应用</string>
+
+    <!-- VRS, Auto-Sync, Shader Cache Manager & Import/Export -->
+    <string name="label_vrs_mode">可变速率着色 (VRS)</string>
+    <string name="label_vrs_mode_desc">Xclipse 原生硬件逐绘制 VRS，仅作用于带深度测试的 3D 几何体 (HUD 文字与镂空边缘保持 1×1)</string>
+    <string name="vrs_off">关闭</string>
+    <string name="vrs_2x1">2×1</string>
+    <string name="vrs_2x2">2×2</string>
+    <string name="warning_vrs_2x2">VRS 2×2 可显著提升带深度测试的 3D 场景 GPU 帧率，细小 3D 方块纹理或远景细节可能略微柔和，HUD 文字仍保持锐利。</string>
+
+    <string name="label_auto_sync">自动同步 radv_fsr.cfg</string>
+    <string name="label_auto_sync_desc">自动写入更改、恢复被删除的配置文件并实时重载外部修改</string>
+    <string name="status_sync_syncing">正在同步 radv_fsr.cfg…</string>
+    <string name="status_sync_pending">存在未同步的更改</string>
+    <string name="status_sync_auto_at">已于 %1$s 自动同步</string>
+    <string name="msg_config_reloaded_external">检测到外部修改，已重新加载 radv_fsr.cfg</string>
+
+    <string name="label_shader_cache_mgr">着色器缓存</string>
+    <string name="label_shader_cache_storage">缓存占用</string>
+    <string name="label_shader_cache_usage">%1$s / %2$s</string>
+    <plurals name="label_shader_cache_total_files">
+        <item quantity="other">%1$d 个缓存文件</item>
+    </plurals>
+    <string name="label_shader_cache_dir">当前驱动缓存目录</string>
+    <string name="label_shader_cache_dir_pending">将在首次启动游戏时自动创建</string>
+    <string name="label_shader_cache_private_note">当前位于启动器私有缓存目录；容量显示来自驱动最近一次记录。</string>
+    <string name="label_shader_cache_clear_scheduled">已安排清除 — 下次启动游戏时将自动清空缓存。</string>
+    <string name="action_clear_shader_cache">清除着色器缓存</string>
+    <string name="action_clearing_shader_cache">正在清除…</string>
+    <string name="action_refresh_shader_cache">刷新着色器缓存状态</string>
+    <string name="msg_clipboard_failed">无法复制到剪贴板。</string>
+    <string name="dialog_clear_cache_title">清除着色器缓存？</string>
+    <string name="dialog_clear_cache_body">将删除所有已缓存的着色器文件。下次启动 Minecraft 时重新编译可能会短暂卡顿。</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm_clear">立即清除</string>
+    <string name="msg_shader_cache_cleared">已清除着色器缓存 (释放 %1$s)</string>
+    <string name="msg_shader_cache_clear_scheduled">已安排在下次启动游戏时清除缓存</string>
+
+    <string name="label_import_export">导入 / 导出配置</string>
+    <string name="label_import_export_desc">导出为 JSON，或从 JSON / radv_fsr.cfg 导入配置</string>
+    <string name="action_export_config">导出</string>
+    <string name="action_import_config">导入</string>
+    <string name="msg_config_exported">配置导出成功</string>
+    <string name="msg_export_failed">导出失败：%1$s</string>
+    <string name="msg_config_imported">配置已导入并同步</string>
+    <string name="msg_config_imported_pending">配置已导入 (待同步)</string>
+    <string name="msg_import_failed">导入失败：%1$s</string>
+    <string name="hint_custom_flags">例如：%1$s</string>
+    <string name="label_reset_defaults_title">恢复默认配置</string>
+    <string name="label_reset_defaults_desc">将所有渲染、驱动、FSR 1.0 与 RCAS 设置恢复为推荐默认值</string>
+    <string name="dialog_reset_defaults_title">恢复默认配置？</string>
+    <string name="dialog_reset_defaults_body">所有渲染、驱动、FSR 1.0 与 RCAS 设置都将恢复为推荐默认值。</string>
+    <string name="action_confirm_reset">立即恢复</string>
+    <string name="state_expanded">已展开</string>
+    <string name="state_collapsed">已收起</string>
+</resources>

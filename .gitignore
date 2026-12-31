@@ -1,0 +1,78 @@
+# Build & Gradle / Android
+build/
+android-app/**/build/
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+*.hprof
+
+# Native & CMake / Ninja / Meson artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+builddir/
+build-*/
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+*.o
+*.obj
+*.a
+*.d
+*.spv
+subprojects/
+!subprojects/*.wrap
+
+# Temporary, downloaded & staged binaries
+android-app/app/src/main/jniLibs/
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.zip
+*.tar.gz
+*.tar.xz
+*.tgz
+*.7z
+
+prebuilt/arm64-v8a/*
+!prebuilt/arm64-v8a/.gitkeep
+!prebuilt/arm64-v8a/README.md
+!prebuilt/arm64-v8a/zink/
+prebuilt/arm64-v8a/zink/*
+!prebuilt/arm64-v8a/zink/.gitkeep
+
+# Upstream source checkouts (tracked via UPSTREAM_LOCK.json)
+upstream/radv-xclipse/*
+!upstream/radv-xclipse/.gitkeep
+upstream/mesa-zink/*
+!upstream/mesa-zink/.gitkeep
+
+# Temporary & log files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
