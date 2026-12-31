@@ -16,7 +16,7 @@
 
 </div>
 
-> **Disclaimer**: This is an independent, open-source community project and is not affiliated with, sponsored by, or endorsed by Samsung Electronics, AMD, Mojang Studios, Microsoft, Mesa 3D, or any launcher maintainers.
+> **Disclaimer**: This is an independent, open-source community project and is not affiliated with, sponsored by, or endorsed by Samsung Electronics, AMD, Mojang Studios, Microsoft, Mesa 3D, or any launcher maintainers. Also this is a project made with AI, so I will not guarantee stability.
 
 ---
 
